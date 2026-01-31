@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO - นาย เตชินท์ ยะฟู</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Image Paths (Easy to change) */
+        :root {
+            --banner-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=600&fit=crop');
+            --profile-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop');
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #7c3aed;
+            --secondary-violet: #6d28d9;
+            --dark-violet: #5b21b6;
+            --neon-lime: #84cc16;
+            --light-gray: #f3f4f6;
+            --dark-bg: #0f0a1f;
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0620 0%, #1a0f3f 20%, #0f0a1f 40%, #1a0a3f 60%, #0a0620 80%, #000814 100%);
+            color: #e5e7eb;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Cosmic starfield background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 10% 10%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: cosmicPulse 20s ease-in-out infinite;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Background Canvas */
+        #interactiveCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cosmic pulse animation */
+        @keyframes cosmicPulse {
+            0% { 
+                filter: brightness(1) saturate(1); 
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.15) 0%, transparent 60%),
+                    radial-gradient(circle at 10% 10%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 20%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.12) 0%, transparent 50%);
+            }
+            50% { 
+                filter: brightness(1.1) saturate(1.2); 
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.35) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.35) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.25) 0%, transparent 60%),
+                    radial-gradient(circle at 10% 10%, rgba(132, 204, 22, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 20%, rgba(132, 204, 22, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.2) 0%, transparent 50%);
+            }
+            100% { 
+                filter: brightness(1) saturate(1); 
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.15) 0%, transparent 60%),
+                    radial-gradient(circle at 10% 10%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 20%, rgba(132, 204, 22, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.12) 0%, transparent 50%);
+            }
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 10, 31, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(132, 204, 22, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 10, 31, 0.98);
+            box-shadow: 0 8px 32px rgba(132, 204, 22, 0.15);
+            padding: 10px 40px;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #7c3aed, #84cc16);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+        }
+
+        .nav-item a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-lime), var(--secondary-violet));
+            transition: width 0.3s ease;
+        }
+
+        .nav-item a:hover {
+            color: var(--neon-lime);
+        }
+
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #7c3aed, #84cc16, #3b82f6);
+            width: 0%;
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--neon-lime);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: 2px solid var(--neon-lime);
+            color: var(--neon-lime);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        .dark-mode-toggle:hover {
+            background: rgba(132, 204, 22, 0.1);
+            box-shadow: 0 0 20px rgba(132, 204, 22, 0.3);
+            transform: rotate(20deg);
+        }
+
+        .dark-mode-toggle:active {
+            transform: rotate(20deg) scale(0.95);
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef8 50%, #f0f4f8 100%);
+            --text-light: #1a1a2e;
+        }
+
+        body.light-mode section {
+            background: rgba(255, 255, 255, 0.92);
+            color: #1a1a2e;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        body.light-mode section h2 {
+            color: #7c3aed;
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.light-mode .nav-item a {
+            color: #333;
+        }
+
+        body.light-mode .nav-item a:hover {
+            color: #7c3aed;
+        }
+
+        body.light-mode nav {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        body.light-mode .edu-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(147, 51, 234, 0.05)) !important;
+            border: 1px solid rgba(124, 58, 237, 0.2) !important;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .project-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(147, 51, 234, 0.08)) !important;
+            border: 1px solid rgba(124, 58, 237, 0.25) !important;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .upload-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(147, 51, 234, 0.08)) !important;
+            border: 2px dashed rgba(124, 58, 237, 0.4) !important;
+        }
+
+        body.light-mode .info-card {
+            background: rgba(124, 58, 237, 0.1) !important;
+            border: 1px solid rgba(124, 58, 237, 0.3) !important;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .motivation-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(147, 51, 234, 0.08)) !important;
+            border: 2px solid rgba(124, 58, 237, 0.3) !important;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .dark-mode-toggle {
+            background: rgba(124, 58, 237, 0.1) !important;
+            border: 2px solid #7c3aed !important;
+            color: #7c3aed !important;
+        }
+
+        body.light-mode table thead {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.2), rgba(147, 51, 234, 0.15)) !important;
+        }
+
+        body.light-mode table th {
+            color: #7c3aed !important;
+        }
+
+        body.light-mode table td {
+            color: #1a1a2e;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 40px;
+            position: relative;
+            margin-top: 0;
+            background: linear-gradient(135deg, #000814 0%, #0a0620 15%, #1a0a3f 30%, #2d0a5f 50%, #1a0a3f 70%, #0a0620 85%, #000814 100%);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--banner-image);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+            animation: zoomIn 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(147, 51, 234, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(132, 204, 22, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(132, 204, 22, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+            animation: gradientShift 15s ease-in-out infinite;
+        }
+
+        @keyframes zoomIn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes gradientShift {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* 3D Geometric Elements */
+        .hero-3d-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            perspective: 1200px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cube {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            opacity: 0.28;
+            filter: drop-shadow(0 0 40px rgba(132, 204, 22, 0.4)) drop-shadow(0 0 20px rgba(124, 58, 237, 0.3));
+        }
+
+        .cube-1 {
+            top: 10%;
+            right: 10%;
+            animation: rotate3d 20s linear infinite;
+        }
+
+        .cube-2 {
+            bottom: 15%;
+            left: 10%;
+            animation: rotate3d 25s linear infinite reverse;
+            width: 150px;
+            height: 150px;
+        }
+
+        .cube-3 {
+            top: 50%;
+            right: 5%;
+            animation: rotate3d 30s linear infinite;
+            width: 100px;
+            height: 100px;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(132, 204, 22, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: radial-gradient(circle at 35% 35%, rgba(132, 204, 22, 0.25), rgba(124, 58, 237, 0.15));
+            box-shadow: inset 0 0 25px rgba(132, 204, 22, 0.2), 
+                        0 0 20px rgba(132, 204, 22, 0.3);
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        /* Twinkling stars animation */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(132, 204, 22, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(132, 204, 22, 0.8)); }
+        }
+
+        /* Floating Shapes */
+        .floating-shape {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shape-sphere {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(132, 204, 22, 0.6), rgba(124, 58, 237, 0.25));
+            box-shadow: 0 0 50px rgba(132, 204, 22, 0.5), 
+                        0 0 80px rgba(132, 204, 22, 0.3),
+                        0 0 120px rgba(124, 58, 237, 0.2),
+                        inset -20px -20px 40px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 35px rgba(132, 204, 22, 0.4));
+        }
+
+        .shape-sphere-2 {
+            width: 80px;
+            height: 80px;
+            animation: float 8s ease-in-out infinite 1s, pulseGlow 3s ease-in-out infinite;
+        }
+
+        .shape-sphere-3 {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.4), rgba(124, 58, 237, 0.2));
+            animation: float 7s ease-in-out infinite 2s, pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(-60px) translateX(0px); }
+            75% { transform: translateY(-30px) translateX(-20px); }
+        }
+
+        /* Positioned Floating Elements */
+        .float-1 {
+            top: 15%;
+            left: 5%;
+            animation-duration: 7s;
+        }
+
+        .float-2 {
+            top: 60%;
+            right: 8%;
+            animation-duration: 8s;
+            animation-delay: 0.5s;
+        }
+
+        .float-3 {
+            top: 30%;
+            right: 5%;
+            animation-duration: 9s;
+            animation-delay: 1s;
+        }
+
+        /* Animated Lines/Orbs */
+        .orbit {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(132, 204, 22, 0.5);
+            animation: orbitRotate 30s linear infinite;
+            box-shadow: 0 0 40px rgba(132, 204, 22, 0.3), 
+                        inset 0 0 30px rgba(132, 204, 22, 0.15),
+                        0 0 20px rgba(124, 58, 237, 0.2);
+        }
+
+        .orbit-1 {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            margin-top: -200px;
+            margin-left: -200px;
+        }
+
+        .orbit-2 {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 50%;
+            margin-top: -125px;
+            margin-left: -125px;
+            animation-duration: 20s;
+            animation-direction: reverse;
+        }
+
+        @keyframes orbitRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Glow orbs on orbits */
+        .orbit-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--neon-lime);
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--neon-lime), 
+                        0 0 50px rgba(132, 204, 22, 0.7),
+                        0 0 80px rgba(132, 204, 22, 0.4),
+                        0 0 100px rgba(124, 58, 237, 0.3);
+            top: 0;
+            left: 50%;
+            margin-left: -6px;
+            filter: drop-shadow(0 0 15px rgba(132, 204, 22, 1));
+        }
+
+        /* Shooting Stars Effect */
+        @keyframes shootingStar {
+            0% {
+                top: -10%;
+                right: -5%;
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(132, 204, 22, 0.8), 
+                            0 0 40px rgba(132, 204, 22, 0.5);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(132, 204, 22, 0.8), 
+                            0 0 40px rgba(132, 204, 22, 0.5);
+            }
+            100% {
+                top: 110%;
+                right: 110%;
+                opacity: 0;
+                box-shadow: 0 0 40px rgba(132, 204, 22, 0.2), 
+                            0 0 60px rgba(124, 58, 237, 0.1);
+            }
+        }
+
+        @keyframes shootingStarTrail {
+            0% {
+                background: linear-gradient(135deg, rgba(132, 204, 22, 0.8), transparent);
+                filter: drop-shadow(0 0 30px rgba(132, 204, 22, 0.8)) 
+                        drop-shadow(0 0 60px rgba(132, 204, 22, 0.5));
+            }
+            100% {
+                background: linear-gradient(135deg, transparent, rgba(132, 204, 22, 0));
+                filter: drop-shadow(0 0 10px rgba(132, 204, 22, 0.2)) 
+                        drop-shadow(0 0 20px rgba(124, 58, 237, 0.1));
+            }
+        }
+
+        .shooting-star {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 3px;
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 2px;
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.8), transparent);
+            box-shadow: 0 0 20px rgba(132, 204, 22, 0.8), 
+                        0 0 40px rgba(132, 204, 22, 0.5),
+                        0 0 60px rgba(132, 204, 22, 0.3);
+            animation: shootingStar 3s ease-in infinite;
+            transform: rotate(-45deg);
+        }
+
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 3px;
+            background: radial-gradient(ellipse at left, rgba(132, 204, 22, 1), transparent);
+            box-shadow: 0 0 15px rgba(132, 204, 22, 1);
+            border-radius: 50%;
+        }
+
+        .shooting-star-1 {
+            animation-delay: 0s;
+        }
+
+        .shooting-star-2 {
+            animation-delay: 2s;
+        }
+
+        .shooting-star-3 {
+            animation-delay: 4s;
+        }
+
+        .shooting-star-4 {
+            animation-delay: 6s;
+        }
+
+        .shooting-star-5 {
+            animation-delay: 8s;
+        }
+
+        /* ================================
+           INTERACTIVE DECK CARD FEATURE
+           ================================ */
+        .deck-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            min-height: 600px;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        .deck-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 500px;
+        }
+
+        .deck-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(132, 204, 22, 0.4);
+            box-shadow: 0 0 40px rgba(132, 204, 22, 0.2),
+                        0 8px 32px rgba(0, 0, 0, 0.3),
+                        inset 0 0 20px rgba(132, 204, 22, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .deck-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .deck-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.1) 0%, transparent 50%, rgba(124, 58, 237, 0.1) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Card positions - stacked effect */
+        .deck-card:nth-child(1) {
+            z-index: 30;
+            transform: translateY(0px) scale(1) rotateZ(0deg);
+        }
+
+        .deck-card:nth-child(2) {
+            z-index: 20;
+            transform: translateY(15px) scale(0.96) rotateZ(-2deg);
+            opacity: 0.8;
+        }
+
+        .deck-card:nth-child(3) {
+            z-index: 10;
+            transform: translateY(30px) scale(0.92) rotateZ(2deg);
+            opacity: 0.6;
+        }
+
+        .deck-card:nth-child(n+4) {
+            z-index: 5;
+            transform: translateY(45px) scale(0.88);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Card leaving animation */
+        .deck-card.leaving {
+            animation: cardLeave 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        /* Card entering animation */
+        .deck-card.entering {
+            animation: cardEnter 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes cardLeave {
+            0% {
+                transform: translateY(0px) scale(1) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.8) rotateZ(-15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes cardEnter {
+            0% {
+                transform: translateY(100px) scale(0.8) rotateZ(15deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0px) scale(1) rotateZ(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Hover effect */
+        .deck-card:nth-child(1):hover {
+            box-shadow: 0 0 60px rgba(132, 204, 22, 0.4),
+                        0 15px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 0 30px rgba(132, 204, 22, 0.2);
+            transform: translateY(-5px) scale(1.02) rotateZ(0deg);
+        }
+
+        /* Deck indicators */
+        .deck-indicators {
+            display: none;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .deck-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(132, 204, 22, 0.4);
+            border: 2px solid rgba(132, 204, 22, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .deck-indicator.active {
+            background: var(--neon-lime);
+            box-shadow: 0 0 15px var(--neon-lime);
+            transform: scale(1.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .deck-container {
+                min-height: 500px;
+                padding: 40px 20px;
+            }
+
+            .deck-wrapper {
+                max-width: 350px;
+                height: 400px;
+            }
+
+            .deck-card {
+                border-radius: 15px;
+            }
+
+            .deck-instruction {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .deck-container {
+                min-height: 450px;
+                padding: 30px 15px;
+            }
+
+            .deck-wrapper {
+                max-width: 280px;
+                height: 320px;
+            }
+
+            .deck-card {
+                border-radius: 12px;
+            }
+        }
+
+        /* Custom Cursor */
+        * {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4" fill="%2384cc16"/><circle cx="16" cy="16" r="10" fill="none" stroke="%2384cc16" stroke-width="1" opacity="0.5"/></svg>') 16 16, auto;
+        }
+
+        a, button {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="%2384cc16"/></svg>') 16 16, pointer;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 10;
+            filter: drop-shadow(0 0 30px rgba(132, 204, 22, 0.1));
+        }
+
+        .hero-label {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--neon-lime);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--neon-lime);
+            border-radius: 30px;
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 12vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #7c3aed, #84cc16, #3b82f6, #7c3aed);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            animation: gradientShift 8s ease infinite, textGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 60px rgba(132, 204, 22, 0.3);
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.3));
+            transform: perspective(1000px) rotateX(5deg);
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(132, 204, 22, 0.5)); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #cbd5e1;
+            margin: 20px 0 40px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: var(--glass-light);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: var(--neon-lime);
+            transform: translateY(-5px);
+        }
+
+        .info-card strong {
+            color: var(--neon-lime);
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        section {
+            margin: 100px 0;
+            padding: 60px 40px;
+            background: var(--glass-light);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            animation: fadeInUp 0.8s ease-out backwards;
+            opacity: 0;
+        }
+
+        section.visible {
+            opacity: 1;
+            animation: none;
+        }
+
+        section:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+
+        section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--neon-lime);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-lime), var(--secondary-violet));
+            border-radius: 2px;
+        }
+
+        /* Education Grid */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .profile-image-container {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--profile-image);
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--neon-lime);
+            box-shadow: 0 0 40px rgba(132, 204, 22, 0.4),
+                        0 0 80px rgba(124, 58, 237, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.3), rgba(124, 58, 237, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotateY(5deg);
+            box-shadow: 0 0 60px rgba(132, 204, 22, 0.6),
+                        0 0 120px rgba(124, 58, 237, 0.3);
+        }
+
+        .profile-image:hover::before {
+            opacity: 1;
+        }
+
+        .edu-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(109, 40, 217, 0.1));
+            border: 1px solid rgba(132, 204, 22, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-lime);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(109, 40, 217, 0.2));
+            box-shadow: 0 20px 40px rgba(132, 204, 22, 0.1);
+        }
+
+        .edu-card strong {
+            color: var(--neon-lime);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .edu-card p {
+            font-size: 1.1rem;
+            color: #e5e7eb;
+        }
+
+        /* Skills Table */
+        .skills-table {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        table thead {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.3), rgba(132, 204, 22, 0.2));
+            border-bottom: 2px solid var(--neon-lime);
+        }
+
+        table th {
+            padding: 20px;
+            text-align: left;
+            color: var(--neon-lime);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+        }
+
+        table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        table tbody tr:hover {
+            background: rgba(124, 58, 237, 0.15);
+            border-left: 3px solid var(--neon-lime);
+            padding-left: 3px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.1), rgba(109, 40, 217, 0.15));
+            border: 1px solid rgba(132, 204, 22, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(132, 204, 22, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-lime);
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.15), rgba(109, 40, 217, 0.2));
+            box-shadow: 0 20px 40px rgba(132, 204, 22, 0.15);
+        }
+
+        /* Skill Progress Bars */
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .skill-name {
+            color: var(--neon-lime);
+            font-weight: 600;
+        }
+
+        .skill-level {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            background: rgba(132, 204, 22, 0.1);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid rgba(132, 204, 22, 0.2);
+        }
+
+        .skill-fill {
+            background: linear-gradient(90deg, #7c3aed, #84cc16);
+            height: 100%;
+            border-radius: 3px;
+            width: 0%;
+            animation: fillSkill 2s ease-out forwards;
+        }
+
+        @keyframes fillSkill {
+            from { width: 0%; }
+            to { width: var(--skill-percent); }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease-out;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease-out;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .project-toggle {
+            background: none;
+            border: none;
+            color: var(--neon-lime);
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-toggle:hover {
+            transform: translateX(5px);
+        }
+
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0;
+        }
+
+        .project-details.expanded {
+            max-height: 500px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(132, 204, 22, 0.2);
+        }
+
+        .project-details p {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        /* Training List */
+        .training-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .training-list li {
+            padding: 18px 25px;
+            margin: 15px 0;
+            background: linear-gradient(90deg, rgba(132, 204, 22, 0.1), transparent);
+            border-left: 3px solid var(--neon-lime);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .training-list li:hover {
+            transform: translateX(10px);
+            background: linear-gradient(90deg, rgba(132, 204, 22, 0.2), transparent);
+            box-shadow: 0 10px 25px rgba(132, 204, 22, 0.1);
+        }
+
+        .training-list strong {
+            color: var(--neon-lime);
+        }
+
+        /* Motivation Section */
+        .motivation-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(132, 204, 22, 0.1));
+            border: 2px solid var(--neon-lime);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+            line-height: 2;
+            text-align: justify;
+            color: #e5e7eb;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .motivation-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--neon-lime);
+            opacity: 0.3;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--glass-light);
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            text-align: center;
+            color: #cbd5e1;
+            margin-top: 100px;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--neon-lime);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll animations */
+        .visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(15, 10, 31, 0.98);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(132, 204, 22, 0.3);
+                padding: 20px;
+                gap: 20px;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-menu.active {
+                max-height: 500px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 100px 20px 40px;
+            }
+
+            .hero::before {
+                width: 100%;
+                opacity: 0.05;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 4rem);
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            /* Reduce 3D elements on mobile */
+            .cube {
+                opacity: 0.08;
+                width: 100px;
+                height: 100px;
+            }
+
+            .cube-1 {
+                top: 5%;
+                right: 5%;
+            }
+
+            .cube-2 {
+                display: none;
+            }
+
+            .cube-3 {
+                display: none;
+            }
+
+            .shape-sphere {
+                width: 60px;
+                height: 60px;
+            }
+
+            .shape-sphere-2 {
+                width: 50px;
+                height: 50px;
+            }
+
+            .shape-sphere-3 {
+                width: 40px;
+                height: 40px;
+            }
+
+            .orbit-1 {
+                width: 200px;
+                height: 200px;
+                margin-top: -100px;
+                margin-left: -100px;
+            }
+
+            .orbit-2 {
+                display: none;
+            }
+
+            section {
+                padding: 40px 20px;
+                margin: 60px 0;
+                border-radius: 15px;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            table th, table td {
+                padding: 12px 10px;
+            }
+
+            .hero-info {
+                gap: 15px;
+            }
+
+            .info-card {
+                padding: 15px 20px;
+                font-size: 0.85rem;
+            }
+
+            .motivation-box {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 12px 15px;
+            }
+
+            .nav-logo {
+                font-size: 1rem;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 80px 15px 40px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+                letter-spacing: -1px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .hero-label {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+            }
+
+            .cube {
+                opacity: 0.05;
+                width: 70px;
+                height: 70px;
+            }
+
+            .shape-sphere {
+                width: 40px;
+                height: 40px;
+            }
+
+            .orbit-1 {
+                width: 150px;
+                height: 150px;
+                margin-top: -75px;
+                margin-left: -75px;
+            }
+
+            section {
+                padding: 25px 15px;
+                margin: 40px 0;
+                border-radius: 12px;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-image {
+                width: 140px;
+                height: 140px;
+            }
+
+            table {
+                font-size: 0.75em;
+            }
+
+            table th, table td {
+                padding: 8px 5px;
+            }
+
+            .hero-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .info-card {
+                padding: 12px 15px;
+                font-size: 0.8rem;
+            }
+
+            .motivation-box {
+                padding: 20px;
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .motivation-box::before {
+                font-size: 3rem;
+            }
+        }
+
+        /* Certificates & Contracts Gallery */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .upload-card {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.15), rgba(109, 40, 217, 0.2));
+            border: 2px dashed rgba(132, 204, 22, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .upload-card:hover {
+            background: linear-gradient(135deg, rgba(132, 204, 22, 0.25), rgba(109, 40, 217, 0.3));
+            border-color: var(--neon-lime);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(132, 204, 22, 0.2);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--neon-lime);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .upload-text strong {
+            color: var(--neon-lime);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .image-item {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(109, 40, 217, 0.15));
+            border: 1px solid rgba(132, 204, 22, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .image-item:hover {
+            border-color: var(--neon-lime);
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(132, 204, 22, 0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 59, 48, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .image-item:hover .image-delete {
+            opacity: 1;
+        }
+
+        .image-delete:hover {
+            background: rgba(255, 59, 48, 1);
+            transform: scale(1.1);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 60px rgba(132, 204, 22, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-lime);
+            transform: scale(1.2);
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(132, 204, 22, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            color: var(--neon-lime);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--neon-lime);
+        }
+
+        .tab-button:hover {
+            color: var(--neon-lime);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Interactive Background Canvas -->
+    <canvas id="interactiveCanvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar">
+        <div class="nav-logo" onclick="smoothScroll('hero')">PORTFOLIO</div>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="#home" onclick="smoothScroll('hero')">Home</a></li>
+            <li class="nav-item"><a href="#profile" onclick="smoothScroll('profile-section')">Profile</a></li>
+            <li class="nav-item"><a href="#skills" onclick="smoothScroll('skills-section')">Skills</a></li>
+            <li class="nav-item"><a href="#projects" onclick="smoothScroll('projects-section')">Projects</a></li>
+            <li class="nav-item"><a href="#experience" onclick="smoothScroll('training-section')">Experience</a></li>
+            <li class="nav-item"><a href="#certificates" onclick="smoothScroll('certificates-section')">Certificates</a></li>
+            <li class="nav-item"><a href="#inspiration" onclick="smoothScroll('motivation-section')">Inspiration</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark/Light Mode">🌙</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <!-- 3D Background Elements -->
+        <div class="hero-3d-container">
+            <!-- Rotating Cubes -->
+            <div class="cube cube-1">
+                <div class="cube-face" style="transform: translateZ(100px);">📚</div>
+                <div class="cube-face" style="transform: rotateY(180deg) translateZ(100px);">💻</div>
+                <div class="cube-face" style="transform: rotateY(90deg) translateZ(100px);">🔧</div>
+                <div class="cube-face" style="transform: rotateY(-90deg) translateZ(100px);">🚀</div>
+            </div>
+
+            <div class="cube cube-2">
+                <div class="cube-face" style="transform: translateZ(75px);">🤖</div>
+                <div class="cube-face" style="transform: rotateY(180deg) translateZ(75px);">⚡</div>
+                <div class="cube-face" style="transform: rotateY(90deg) translateZ(75px);">🎯</div>
+            </div>
+
+            <div class="cube cube-3">
+                <div class="cube-face" style="transform: translateZ(50px);">✨</div>
+                <div class="cube-face" style="transform: rotateY(180deg) translateZ(50px);">🌟</div>
+            </div>
+
+            <!-- Floating Spheres -->
+            <div class="floating-shape float-1">
+                <div class="shape-sphere"></div>
+            </div>
+            <div class="floating-shape float-2">
+                <div class="shape-sphere shape-sphere-2"></div>
+            </div>
+            <div class="floating-shape float-3">
+                <div class="shape-sphere shape-sphere-3"></div>
+            </div>
+
+            <!-- Orbital Elements -->
+            <div class="orbit orbit-1">
+                <div class="orbit-dot"></div>
+            </div>
+            <div class="orbit orbit-2">
+                <div class="orbit-dot" style="animation: orbitDotGlow 2s ease-in-out infinite;"></div>
+            </div>
+        </div>
+
+        <!-- Shooting Stars -->
+        <div class="shooting-star shooting-star-1"></div>
+        <div class="shooting-star shooting-star-2"></div>
+        <div class="shooting-star shooting-star-3"></div>
+        <div class="shooting-star shooting-star-4"></div>
+        <div class="shooting-star shooting-star-5"></div>
+
+        <div class="hero-content">
+            <div class="hero-label">Welcome to Portfolio</div>
+            <h1>PORTFOLIO</h1>
+            <p>เตชินท์ ยะฟู — นักเรียน Gifted Computer</p>
+            
+            <div class="hero-info">
+                <div class="info-card">
+                    <strong>โรงเรียน</strong>
+                    บุญวาทย์วิทยาลัย
+                </div>
+                <div class="info-card">
+                    <strong>ระดับชั้น</strong>
+                    มัธยมศึกษาปีที่ 5
+                </div>
+                <div class="info-card">
+                    <strong>เกรด GPA</strong>
+                    3.50
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Section 1: About & Education -->
+        <section id="profile-section">
+            <h2>ประวัติส่วนตัวและการศึกษา</h2>
+            
+            <div class="education-grid">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage" title="Click to change profile image"></div>
+                </div>
+                <div class="edu-card">
+                    <strong>ชื่อ-นามสกุล</strong>
+                    <p>นาย เตชินท์ ยะฟู</p>
+                </div>
+                <div class="edu-card">
+                    <strong>โรงเรียน</strong>
+                    <p>บุญวาทย์วิทยาลัย</p>
+                </div>
+                <div class="edu-card">
+                    <strong>แผนการเรียน</strong>
+                    <p>Gifted Computer</p>
+                </div>
+                <div class="edu-card">
+                    <strong>ระดับชั้น</strong>
+                    <p>มัธยมศึกษาปีที่ 5</p>
+                </div>
+                <div class="edu-card">
+                    <strong>จุดเด่น</strong>
+                    <p>คณิตศาสตร์ วิทยาศาสตร์ Programming</p>
+                </div>
+                <div class="edu-card">
+                    <strong>เกรดเฉลี่ยสะสม</strong>
+                    <p>3.50</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Skills -->
+        <section id="skills-section">
+            <h2>ทักษะและเทคโนโลยี</h2>
+            
+            <div class="skills-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ประเภททักษะ</th>
+                            <th>รายละเอียด</th>
+                            <th>เครื่องมือ / ภาษา</th>
+                            <th>ระดับ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>การเขียนโปรแกรม</td>
+                            <td>โปรแกรมพื้นฐานและขั้นสูง</td>
+                            <td>Python, C++, C</td>
+                            <td>ดีมาก</td>
+                        </tr>
+                        <tr>
+                            <td>การพัฒนาเว็บ</td>
+                            <td>เว็บไซต์ตอบสนอง</td>
+                            <td>HTML, CSS, JavaScript</td>
+                            <td>ดี</td>
+                        </tr>
+                        <tr>
+                            <td>ระบบสมองกลฝังตัว</td>
+                            <td>หุ่นยนต์และอุปกรณ์</td>
+                            <td>Arduino, ESP32</td>
+                            <td>ดีมาก</td>
+                        </tr>
+                        <tr>
+                            <td>การพัฒนาโครงงาน</td>
+                            <td>จัดการโครงงานระบบ</td>
+                            <td>GitHub, Flowchart, Pseudocode</td>
+                            <td>ดี</td>
+                        </tr>
+                        <tr>
+                            <td>เทคโนโลยีสารสนเทศ</td>
+                            <td>เครื่องมือสำนักงานและการออกแบบ</td>
+                            <td>Google Workspace, Canva, PowerPoint</td>
+                            <td>ดีมาก</td>
+                        </tr>
+                        <tr>
+                            <td>การคิดเชิงคำนวณ</td>
+                            <td>วิเคราะห์และแก้ปัญหา</td>
+                            <td>Algorithm, Logic, Problem Solving</td>
+                            <td>ดีมาก</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Projects -->
+        <section id="projects-section">
+            <h2>โครงงานด้านไอที</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <strong>Line Following Robot</strong>
+                    <p>หุ่นยนต์เดินตามเส้น สามารถตรวจจับสีและสิ่งกีดขวาง ใช้เซ็นเซอร์และระบบควบคุมอัตโนมัติ</p>
+                </div>
+                <div class="project-card">
+                    <strong>Micro Mouse Robot</strong>
+                    <p>หุ่นยนต์อัจฉริยะ Arduino Uno และอัลกอริทึมค้นหาเส้นทาง แก้ปัญหาเขาวงกต</p>
+                </div>
+                <div class="project-card">
+                    <strong>ระบบตรวจวัดก๊าซ CO₂</strong>
+                    <p>ระบบ IoT ส่งข้อมูลขึ้นคลาวด์ และวิเคราะห์คุณภาพอากาศในสภาวจริง</p>
+                </div>
+                <div class="project-card">
+                    <strong>Carbon Capture Project</strong>
+                    <p>โครงงานวิจัยการดักจับและแปรรูป CO₂ เพื่อลดผลกระทบต่อสิ่งแวดล้อม</p>
+                </div>
+                <div class="project-card">
+                    <strong>FPV Drone</strong>
+                    <p>โดรนกล้อง First-Person View ใช้ ESP32-CAM และ Raspberry Pi Zero W</p>
+                </div>
+                <div class="project-card">
+                    <strong>Disaster Survey Drone</strong>
+                    <p>แนวคิดโดรนช่วยสำรวจพื้นที่ภัยพิบัติและรวบรวมข้อมูลช่วยเหลือ</p>
+                </div>
+                <div class="project-card">
+                    <strong>Lost and Found App</strong>
+                    <p>แอปค้นหาของหาย สร้างด้วย Firebase และ FlutterFlow</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Certificates & Contracts -->
+        <section id="certificates-section">
+            <h2>เกรียติบัตรและสัญญา</h2>
+            
+            <div class="section-tabs">
+                <button class="tab-button active" onclick="switchTab('certificates')">📄 เกรียติบัตร</button>
+                <button class="tab-button" onclick="switchTab('contracts')">📋 สัญญา</button>
+            </div>
+
+            <!-- Certificates Tab -->
+            <div id="certificates" class="tab-content active">
+                <div class="gallery-container" id="certificatesGallery">
+                    <div class="upload-card" onclick="document.getElementById('certificateInput').click()">
+                        <div class="upload-icon">📤</div>
+                        <div class="upload-text">
+                            <strong>เพิ่มเกรียติบัตร</strong>
+                            คลิกเพื่ออัปโหลดรูปเกรียติบัตร
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="certificateInput" accept="image/*" style="display: none;" onchange="handleCertificateUpload(event)">
+            </div>
+
+            <!-- Contracts Tab -->
+            <div id="contracts" class="tab-content">
+                <div class="gallery-container" id="contractsGallery">
+                    <div class="upload-card" onclick="document.getElementById('contractInput').click()">
+                        <div class="upload-icon">📤</div>
+                        <div class="upload-text">
+                            <strong>เพิ่มสัญญา</strong>
+                            คลิกเพื่ออัปโหลดรูปสัญญา
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="contractInput" accept="image/*" style="display: none;" onchange="handleContractUpload(event)">
+            </div>
+        </section>
+
+        <!-- Section 5: Training -->
+        <section id="training-section">
+            <h2>การฝึกอบรมและพัฒนาตนเอง</h2>
+            
+            <ul class="training-list">
+                <li>พัฒนาทักษะด้าน <strong>Artificial Intelligence (AI)</strong> อย่างต่อเนื่อง</li>
+                <li>ศึกษาการประยุกต์ใช้ <strong>AI</strong> กับการวิเคราะห์ข้อมูล</li>
+                <li>เรียนหลักสูตร <strong>Cybersecurity ของ Microsoft</strong></li>
+                <li>เรียนรู้การป้องกันภัยคุกคามและความปลอดภัยของข้อมูล</li>
+            </ul>
+        </section>
+
+        <!-- Section 6: Motivation -->
+        <section id="motivation-section">
+            <h2>แรงบันดาลใจในการศึกษาด้านไอที</h2>
+            
+            <div class="motivation-box">
+                <p>
+                    กระผมมีความสนใจด้านเทคโนโลยีสารสนเทศ เนื่องจากเป็นศาสตร์ที่มีบทบาทสำคัญต่อการพัฒนาสังคมในยุคดิจิทัล การเรียนรู้การเขียนโปรแกรมช่วยพัฒนาการคิดเชิงตรรกะและการแก้ปัญหาอย่างเป็นระบบ ทำให้กระผมเห็นว่าเทคโนโลยีสามารถนำมาประยุกต์ใช้เพื่อสร้างประโยชน์ให้กับผู้คน กระผมจึงมุ่งมั่นศึกษาต่อด้านเทคโนโลยีสารสนเทศ เพื่อพัฒนาความรู้ ความสามารถ และนำไปใช้ในการพัฒนาสังคมและประเทศในอนาคต
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightboxImage" class="lightbox-image" src="" alt="Full Size Image">
+        </div>
+    </div>
+
+    <!-- Interactive Deck Card Section -->
+    <div class="deck-container" id="deckSection">
+        <div class="deck-wrapper">
+            <div class="deck-card" style="background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop'); background-size: cover; background-position: center;">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop" alt="Project 1">
+            </div>
+            <div class="deck-card" style="background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500&h=500&fit=crop'); background-size: cover; background-position: center;">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500&h=500&fit=crop" alt="Project 2">
+            </div>
+            <div class="deck-card" style="background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1)), url('https://images.unsplash.com/photo-1550439062-7fd2d313a9e1?w=500&h=500&fit=crop'); background-size: cover; background-position: center;">
+                <img src="https://images.unsplash.com/photo-1550439062-7fd2d313a9e1?w=500&h=500&fit=crop" alt="Project 3">
+            </div>
+            <div class="deck-card" style="background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1)), url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&h=500&fit=crop'); background-size: cover; background-position: center;">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&h=500&fit=crop" alt="Project 4">
+            </div>
+            <div class="deck-card" style="background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(147, 51, 234, 0.1)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&h=500&fit=crop'); background-size: cover; background-position: center;">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&h=500&fit=crop" alt="Project 5">
+            </div>
+        </div>
+        <div class="deck-indicators" id="deckIndicators"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>นาย เตชินท์ ยะฟู</strong> | บุญวาทย์วิทยาลัย</p>
+        <p>GIFTED COMPUTER PROGRAM | มัธยมศึกษาปีที่ 5</p>
+        <p style="margin-top: 20px; opacity: 0.7;">© 2026 Portfolio for University Admission</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // Configuration: Easy Image Path Changes
+        // ============================================
+        const IMAGE_CONFIG = {
+            banner: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=600&fit=crop',
+            profile: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop'
+        };
+
+        // ============================================
+        // Interactive Background Particle System
+        // ============================================
+        class ParticleSystem {
+            constructor() {
+                this.canvas = document.getElementById('interactiveCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.mouse = { x: 0, y: 0, active: false };
+                this.isMobile = window.innerWidth <= 768;
+                
+                this.resize();
+                this.setupEventListeners();
+                this.animate();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            setupEventListeners() {
+                window.addEventListener('resize', () => this.resize());
+                
+                if (!this.isMobile) {
+                    document.addEventListener('mousemove', (e) => {
+                        this.mouse.x = e.clientX;
+                        this.mouse.y = e.clientY;
+                        this.mouse.active = true;
+                        
+                        // Create particles on mouse movement
+                        if (Math.random() > 0.7) {
+                            this.createParticle();
+                        }
+                    });
+
+                    document.addEventListener('mouseleave', () => {
+                        this.mouse.active = false;
+                    });
+                } else {
+                    // Auto animation for mobile
+                    this.startAutoAnimation();
+                }
+            }
+
+            startAutoAnimation() {
+                setInterval(() => {
+                    this.mouse.x = Math.random() * this.canvas.width;
+                    this.mouse.y = Math.random() * this.canvas.height;
+                    this.createParticle();
+                }, 300);
+            }
+
+            createParticle() {
+                const types = ['circle', 'dot', 'line'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                
+                const particle = {
+                    x: this.mouse.x + (Math.random() - 0.5) * 50,
+                    y: this.mouse.y + (Math.random() - 0.5) * 50,
+                    targetX: this.mouse.x,
+                    targetY: this.mouse.y,
+                    vx: 0,
+                    vy: 0,
+                    size: Math.random() * 3 + 1,
+                    opacity: Math.random() * 0.6 + 0.3,
+                    life: 1,
+                    maxLife: Math.random() * 1500 + 1000,
+                    type: type,
+                    color: this.getRandomColor(),
+                    angle: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.5 + 0.2
+                };
+
+                this.particles.push(particle);
+            }
+
+            getRandomColor() {
+                const colors = [
+                    'rgba(124, 58, 237',    // Purple
+                    'rgba(109, 40, 217',    // Dark Violet
+                    'rgba(132, 204, 22',    // Neon Lime
+                    'rgba(147, 51, 234',    // Bright Purple
+                    'rgba(96, 165, 250'     // Sky Blue
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            updateParticle(particle, deltaTime) {
+                // Move towards target (smooth follow)
+                const dx = this.mouse.x - particle.x;
+                const dy = this.mouse.y - particle.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance > 5) {
+                    particle.vx += (dx / distance) * particle.speed * 0.1;
+                    particle.vy += (dy / distance) * particle.speed * 0.1;
+                } else {
+                    // Slow down when close
+                    particle.vx *= 0.95;
+                    particle.vy *= 0.95;
+                }
+
+                // Apply friction
+                particle.vx *= 0.98;
+                particle.vy *= 0.98;
+
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+
+                // Update life
+                particle.life -= deltaTime / particle.maxLife;
+                particle.opacity = Math.max(0, particle.opacity * 0.995);
+
+                // Wrap around screen edges
+                if (particle.x < -20) particle.x = this.canvas.width + 20;
+                if (particle.x > this.canvas.width + 20) particle.x = -20;
+                if (particle.y < -20) particle.y = this.canvas.height + 20;
+                if (particle.y > this.canvas.height + 20) particle.y = -20;
+            }
+
+            drawParticle(particle) {
+                this.ctx.save();
+                this.ctx.globalAlpha = particle.opacity;
+                this.ctx.fillStyle = `${particle.color}, ${particle.opacity})`;
+                this.ctx.strokeStyle = `${particle.color}, ${particle.opacity * 0.6})`;
+
+                switch(particle.type) {
+                    case 'circle':
+                        this.ctx.beginPath();
+                        this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        this.ctx.fill();
+                        this.ctx.stroke();
+                        break;
+                    
+                    case 'dot':
+                        // Glowing dot
+                        this.ctx.beginPath();
+                        this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        this.ctx.fill();
+                        
+                        // Glow effect
+                        this.ctx.strokeStyle = `${particle.color}, ${particle.opacity * 0.3})`;
+                        this.ctx.lineWidth = 2;
+                        this.ctx.beginPath();
+                        this.ctx.arc(particle.x, particle.y, particle.size + 2, 0, Math.PI * 2);
+                        this.ctx.stroke();
+                        break;
+                    
+                    case 'line':
+                        // Small lines
+                        this.ctx.lineWidth = 1.5;
+                        this.ctx.beginPath();
+                        this.ctx.moveTo(particle.x - particle.size * 2, particle.y);
+                        this.ctx.lineTo(particle.x + particle.size * 2, particle.y);
+                        this.ctx.stroke();
+                        break;
+                }
+
+                this.ctx.restore();
+            }
+
+            animate() {
+                const deltaTime = 16; // ~60fps
+
+                // Clear canvas with fade
+                this.ctx.fillStyle = 'rgba(15, 10, 31, 0.1)';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                // Update and draw particles
+                this.particles = this.particles.filter(p => p.opacity > 0.01 && p.life > 0);
+
+                for (let particle of this.particles) {
+                    this.updateParticle(particle, deltaTime);
+                    this.drawParticle(particle);
+                }
+
+                // Draw subtle connecting lines for nearby particles
+                this.drawConnections();
+
+                requestAnimationFrame(() => this.animate());
+            }
+
+            drawConnections() {
+                if (this.particles.length < 2) return;
+
+                this.ctx.strokeStyle = 'rgba(132, 204, 22, 0.1)';
+                this.ctx.lineWidth = 0.5;
+
+                for (let i = 0; i < this.particles.length; i++) {
+                    for (let j = i + 1; j < this.particles.length; j++) {
+                        const p1 = this.particles[i];
+                        const p2 = this.particles[j];
+                        const dx = p1.x - p2.x;
+                        const dy = p1.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            this.ctx.globalAlpha = (1 - distance / 100) * 0.2;
+                            this.ctx.beginPath();
+                            this.ctx.moveTo(p1.x, p1.y);
+                            this.ctx.lineTo(p2.x, p2.y);
+                            this.ctx.stroke();
+                        }
+                    }
+                }
+
+                this.ctx.globalAlpha = 1;
+            }
+        }
+
+        // Initialize particle system when page loads
+        let particleSystem;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                particleSystem = new ParticleSystem();
+            });
+        } else {
+            particleSystem = new ParticleSystem();
+        }
+
+        // ============================================
+        // Navigation & Smooth Scroll
+        // ============================================
+        function smoothScroll(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile menu if open
+                const navMenu = document.getElementById('navMenu');
+                const hamburger = document.getElementById('hamburger');
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        }
+
+        // Hamburger Menu Toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('hamburger').classList.remove('active');
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // ============================================
+        // Profile Image Management
+        // ============================================
+        const profileImage = document.getElementById('profileImage');
+        
+        // Set initial profile image
+        profileImage.style.backgroundImage = `url('${IMAGE_CONFIG.profile}')`;
+
+        // Allow clicking on profile image to change it
+        profileImage.addEventListener('click', function() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        profileImage.style.backgroundImage = `url('${event.target.result}')`;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+
+        // ============================================
+        // Scroll Animations
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ============================================
+        // Table Row Interactions
+        // ============================================
+        document.querySelectorAll('table tbody tr').forEach(row => {
+            row.style.cursor = 'pointer';
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scroll for entire document
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // ============================================
+        // Image Responsive & Optimization
+        // ============================================
+        function updateBackgroundImages() {
+            const root = document.documentElement;
+            root.style.setProperty('--banner-image', `url('${IMAGE_CONFIG.banner}')`);
+        }
+
+        updateBackgroundImages();
+
+        // Update banner on window resize
+        window.addEventListener('resize', updateBackgroundImages);
+
+        // ============================================
+        // Certificates & Contracts Management
+        // ============================================
+        let certificatesData = JSON.parse(localStorage.getItem('certificates')) || [];
+        let contractsData = JSON.parse(localStorage.getItem('contracts')) || [];
+
+        function renderCertificates() {
+            const gallery = document.getElementById('certificatesGallery');
+            gallery.innerHTML = '';
+            
+            certificatesData.forEach((cert, index) => {
+                const item = document.createElement('div');
+                item.className = 'image-item';
+                item.innerHTML = `
+                    <img src="${cert}" alt="Certificate ${index + 1}" onclick="openLightbox('${cert}')">
+                    <button class="image-delete" onclick="deleteCertificate(${index})">×</button>
+                `;
+                gallery.appendChild(item);
+            });
+
+            // Add upload card at the end
+            const uploadCard = document.createElement('div');
+            uploadCard.className = 'upload-card';
+            uploadCard.onclick = () => document.getElementById('certificateInput').click();
+            uploadCard.innerHTML = `
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">
+                    <strong>เพิ่มเกรียติบัตร</strong>
+                    คลิกเพื่ออัปโหลดรูปเกรียติบัตร
+                </div>
+            `;
+            gallery.appendChild(uploadCard);
+        }
+
+        function renderContracts() {
+            const gallery = document.getElementById('contractsGallery');
+            gallery.innerHTML = '';
+            
+            contractsData.forEach((contract, index) => {
+                const item = document.createElement('div');
+                item.className = 'image-item';
+                item.innerHTML = `
+                    <img src="${contract}" alt="Contract ${index + 1}" onclick="openLightbox('${contract}')">
+                    <button class="image-delete" onclick="deleteContract(${index})">×</button>
+                `;
+                gallery.appendChild(item);
+            });
+
+            // Add upload card at the end
+            const uploadCard = document.createElement('div');
+            uploadCard.className = 'upload-card';
+            uploadCard.onclick = () => document.getElementById('contractInput').click();
+            uploadCard.innerHTML = `
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">
+                    <strong>เพิ่มสัญญา</strong>
+                    คลิกเพื่ออัปโหลดรูปสัญญา
+                </div>
+            `;
+            gallery.appendChild(uploadCard);
+        }
+
+        function handleCertificateUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    certificatesData.push(e.target.result);
+                    localStorage.setItem('certificates', JSON.stringify(certificatesData));
+                    renderCertificates();
+                };
+                reader.readAsDataURL(file);
+            }
+            // Reset input
+            event.target.value = '';
+        }
+
+        function handleContractUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    contractsData.push(e.target.result);
+                    localStorage.setItem('contracts', JSON.stringify(contractsData));
+                    renderContracts();
+                };
+                reader.readAsDataURL(file);
+            }
+            // Reset input
+            event.target.value = '';
+        }
+
+        function deleteCertificate(index) {
+            if (confirm('ยืนยันการลบเกรียติบัตรนี้?')) {
+                certificatesData.splice(index, 1);
+                localStorage.setItem('certificates', JSON.stringify(certificatesData));
+                renderCertificates();
+            }
+        }
+
+        function deleteContract(index) {
+            if (confirm('ยืนยันการลบสัญญานี้?')) {
+                contractsData.splice(index, 1);
+                localStorage.setItem('contracts', JSON.stringify(contractsData));
+                renderContracts();
+            }
+        }
+
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            lightboxImage.src = imageSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Initialize galleries on page load
+        renderCertificates();
+        renderContracts();
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // ============================================
+        // Dark/Light Mode Toggle
+        // ============================================
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        
+        // Function to set dark mode
+        function setDarkMode(isDark) {
+            const body = document.body;
+            if (isDark) {
+                body.classList.remove('light-mode');
+                darkModeToggle.textContent = '🌙';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                body.classList.add('light-mode');
+                darkModeToggle.textContent = '☀️';
+                localStorage.setItem('darkMode', 'false');
+            }
+        }
+        
+        // Check for saved dark mode preference
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === null) {
+            // Check system preference
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setDarkMode(prefersDark);
+        } else {
+            setDarkMode(savedDarkMode === 'true');
+        }
+        
+        // Toggle dark mode on button click
+        darkModeToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            const isCurrentlyDark = !document.body.classList.contains('light-mode');
+            setDarkMode(!isCurrentlyDark);
+        });
+        
+        // Respond to system color scheme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (localStorage.getItem('darkMode') === null) {
+                setDarkMode(e.matches);
+            }
+        });
+
+        // ============================================
+        // Interactive Deck Card System
+        // ============================================
+        class DeckCardSystem {
+            constructor() {
+                this.wrapper = document.getElementById('deckSection').querySelector('.deck-wrapper');
+                this.cards = Array.from(this.wrapper.querySelectorAll('.deck-card'));
+                this.indicatorsContainer = document.getElementById('deckIndicators');
+                this.currentIndex = 0;
+                this.isAnimating = false;
+                this.autoPlayInterval = null;
+                
+                this.init();
+                this.setupEventListeners();
+            }
+
+            init() {
+                // Create indicators
+                this.cards.forEach((_, index) => {
+                    const indicator = document.createElement('div');
+                    indicator.className = 'deck-indicator';
+                    if (index === 0) indicator.classList.add('active');
+                    indicator.addEventListener('click', () => this.goToCard(index));
+                    this.indicatorsContainer.appendChild(indicator);
+                });
+
+                // Update card positions
+                this.updateCardPositions();
+            }
+
+            setupEventListeners() {
+                // Click on any card to advance
+                this.cards.forEach(card => {
+                    card.addEventListener('click', () => this.nextCard());
+                });
+
+                // Touch support for mobile
+                let touchStartX = 0;
+                let touchStartY = 0;
+
+                this.wrapper.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                });
+
+                this.wrapper.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].clientX;
+                    const touchEndY = e.changedTouches[0].clientY;
+                    
+                    const diffX = touchStartX - touchEndX;
+                    const diffY = touchStartY - touchEndY;
+
+                    // Detect swipe (horizontal)
+                    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                        if (diffX > 0) {
+                            this.nextCard();
+                        } else {
+                            this.prevCard();
+                        }
+                    }
+                });
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') this.nextCard();
+                    if (e.key === 'ArrowLeft') this.prevCard();
+                });
+            }
+
+            nextCard() {
+                if (this.isAnimating) return;
+                this.goToCard((this.currentIndex + 1) % this.cards.length);
+            }
+
+            prevCard() {
+                if (this.isAnimating) return;
+                this.goToCard((this.currentIndex - 1 + this.cards.length) % this.cards.length);
+            }
+
+            goToCard(index) {
+                if (this.isAnimating || index === this.currentIndex) return;
+
+                this.isAnimating = true;
+
+                // Move current card out
+                this.cards[this.currentIndex].classList.add('leaving');
+
+                // Wait for animation
+                setTimeout(() => {
+                    // Reset current card
+                    this.cards[this.currentIndex].classList.remove('leaving');
+                    
+                    // Update index
+                    this.currentIndex = index;
+
+                    // Move cards to new positions
+                    this.updateCardPositions();
+                    
+                    // Add entering animation to new first card
+                    this.cards[this.currentIndex].classList.add('entering');
+
+                    // Remove animation class after animation completes
+                    setTimeout(() => {
+                        this.cards[this.currentIndex].classList.remove('entering');
+                        this.isAnimating = false;
+                    }, 600);
+                }, 600);
+
+                // Update indicators
+                this.updateIndicators();
+            }
+
+            updateCardPositions() {
+                this.cards.forEach((card, index) => {
+                    const position = (index - this.currentIndex + this.cards.length) % this.cards.length;
+                    
+                    card.style.zIndex = 30 - position * 10;
+                    
+                    if (position === 0) {
+                        card.style.transform = 'translateY(0px) scale(1) rotateZ(0deg)';
+                        card.style.opacity = '1';
+                    } else if (position === 1) {
+                        card.style.transform = 'translateY(15px) scale(0.96) rotateZ(-2deg)';
+                        card.style.opacity = '0.8';
+                    } else if (position === 2) {
+                        card.style.transform = 'translateY(30px) scale(0.92) rotateZ(2deg)';
+                        card.style.opacity = '0.6';
+                    } else {
+                        card.style.transform = 'translateY(45px) scale(0.88)';
+                        card.style.opacity = '0.4';
+                        card.style.pointerEvents = 'none';
+                    }
+                });
+            }
+
+            updateIndicators() {
+                const indicators = this.indicatorsContainer.querySelectorAll('.deck-indicator');
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === this.currentIndex);
+                });
+            }
+        }
+
+        // Initialize deck card system when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new DeckCardSystem();
+        });
+
+        // If page is already loaded (in case script runs after DOMContentLoaded)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                if (!window.deckCardInitialized) {
+                    new DeckCardSystem();
+                    window.deckCardInitialized = true;
+                }
+            });
+        } else {
+            if (!window.deckCardInitialized) {
+                new DeckCardSystem();
+                window.deckCardInitialized = true;
+            }
+        }
+    </script>
+</body>
+</html>
